@@ -1,0 +1,119 @@
+
+<?php 
+
+session_start();
+if(!isset($_SESSION['username']))
+{
+    header("location:login.php");
+    
+}
+
+?>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <!-- Montserrat Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="adminstyle.css">
+  </head>
+  <body>
+    <div class="grid-container">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="menu-icon" onclick="openSidebar()">
+          <span class="material-icons-outlined">menu</span>
+        </div>
+        <div class="header-left">
+        <a href="Homepage.php"><img src="Images/EDURecord_Logo.png" alt="EDURecord"></a>
+        </div>
+        <div class="header-right">
+        <button onclick="window.location.href='logout.php';">
+      Logout
+    </button>
+        </div>
+      </header>
+      <!-- End Header -->
+
+      <!-- Sidebar -->
+      <aside id="sidebar">
+        <div class="sidebar-title">
+          <span class="material-icons-outlined" onclick="closeSidebar()">close</span>
+        </div>
+
+        <ul class="sidebar-list">
+          <li class="sidebar-list-item">
+            <a href="adminhome.php">
+              <span class="material-icons-outlined">dashboard</span> Dashboard
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="add_student.php">
+              <span class="material-icons-outlined">person_add</span> Add Student
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="view_student.php">
+              <span class="material-icons-outlined">view_list</span> View Student Records
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="add_teacher.php">
+              <span class="material-icons-outlined">person_add</span> Add Teacher
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="view_teacher.php">
+              <span class="material-icons-outlined">view_list</span> View Teacher Records
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="add_course.php">
+              <span class="material-icons-outlined">add_box</span> Add Course
+            </a>
+          </li>
+          <li class="sidebar-list-item">
+            <a href="view_course.php">
+              <span class="material-icons-outlined">view_list</span> View Courses
+            </a>
+          </li>
+        </ul>
+      </aside>
+      <!-- End Sidebar -->
+
+  <!-- Main -->
+  <main class="main-container">
+  <div class="main-title">
+  <p class="font-weight-bold">DASHBOARD</p>
+  </div>
+  <div class="main-body">
+  <div>
+   <img src="Images/dash.png">
+   <br></br>
+   <img src="Images/dash1.png">
+   <br></br>
+   <img src="Images/dash2.png">
+  </div>
+
+</div>
+
+      </main>
+      <!-- End Main -->
+
+    </div>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
